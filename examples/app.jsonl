@@ -1,0 +1,3 @@
+{"timestamp":"2026-02-28T11:08:00Z","auth_failure_rate":0.31,"endpoint_5xx_rate":0.15,"service":"api-auth"}
+{"timestamp":"2026-02-28T11:40:00Z","auth_failure_rate":0.03,"endpoint_5xx_rate":0.02,"service":"api-auth"}
+

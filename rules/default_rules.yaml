@@ -1,0 +1,57 @@
+rules:
+  - id: ci-app-edge-priv-esc
+    name: Privilege Escalation Chain
+    description: Correlates suspicious pipeline bypasses with runtime and edge abuse signals.
+    window_minutes: 20
+    min_score: 8
+    indicators:
+      - source: ci
+        field: pipeline_policy
+        op: eq
+        value: bypassed
+        score: 3
+        label: CI policy bypass
+      - source: app
+        field: auth_failure_rate
+        op: gte
+        value: 0.2
+        score: 2
+        label: Elevated app auth failures
+      - source: edge
+        field: waf_action
+        op: eq
+        value: challenge
+        score: 3
+        label: Edge WAF challenge spike
+    remediation:
+      - Freeze deploys to affected service until ownership validates change intent.
+      - Rotate CI tokens used by bypassing pipeline and enforce branch protection.
+      - Enable temporary geo/rate constraints at edge while reviewing app auth logs.
+  - id: deploy-burst-and-probe
+    name: Post-Deploy Probe Pattern
+    description: Detects noisy probing shortly after high-risk deployments.
+    window_minutes: 30
+    min_score: 6
+    indicators:
+      - source: ci
+        field: deploy_risk
+        op: eq
+        value: high
+        score: 2
+        label: High-risk deploy
+      - source: app
+        field: endpoint_5xx_rate
+        op: gte
+        value: 0.1
+        score: 2
+        label: App 5xx degradation
+      - source: edge
+        field: anomaly_signature
+        op: contains
+        value: credential_stuffing
+        score: 3
+        label: Credential stuffing signature
+    remediation:
+      - Trigger canary rollback policy if 5xx and edge probing continue for 10 minutes.
+      - Require incident commander acknowledgment before continuing rollout waves.
+

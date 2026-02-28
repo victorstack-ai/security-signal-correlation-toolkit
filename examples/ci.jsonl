@@ -1,0 +1,3 @@
+{"timestamp":"2026-02-28T11:00:00Z","pipeline_policy":"bypassed","deploy_risk":"high","commit":"abc123"}
+{"timestamp":"2026-02-28T11:25:00Z","pipeline_policy":"enforced","deploy_risk":"low","commit":"xyz789"}
+

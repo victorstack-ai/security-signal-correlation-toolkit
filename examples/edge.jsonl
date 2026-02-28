@@ -1,0 +1,3 @@
+{"timestamp":"2026-02-28T11:09:00Z","waf_action":"challenge","anomaly_signature":"credential_stuffing:burst","colo":"SJC"}
+{"timestamp":"2026-02-28T11:50:00Z","waf_action":"allow","anomaly_signature":"normal","colo":"SJC"}
+
